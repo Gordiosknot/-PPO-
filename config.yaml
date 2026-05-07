@@ -1,0 +1,35 @@
+# ============================================================
+# 单智能体 PPO 复现 — 超参数配置文件
+# ============================================================
+
+# --- 环境 ---
+env_name: "CartPole-v1"
+seed: 42
+
+# --- PPO 超参数 ---
+gamma: 0.99                # 折扣因子
+gae_lambda: 0.95           # GAE lambda 参数
+clip_epsilon: 0.2          # PPO clip 范围
+n_steps: 2048              # 每次 roll-out 收集的步数
+batch_size: 64             # minibatch 大小
+n_epochs: 10               # 每批数据训练的 epoch 数
+vf_coef: 0.5               # 价值损失系数
+ent_coef: 0.0              # 熵系数（CartPole 任务无需探索奖励）
+max_grad_norm: 0.5         # 梯度裁剪阈值
+
+# --- 网络结构 ---
+hidden_sizes: [64, 64]     # 两层隐藏层，每层 64 个神经元
+activation: "Tanh"         # 激活函数（PPO 标准选择）
+
+# --- 优化器 ---
+lr: 3.0e-4                 # 学习率
+adam_eps: 1.0e-5           # ★ 关键！非 PyTorch 默认值（1e-8）★
+
+# --- 训练 ---
+total_timesteps: 50000     # 总训练步数
+num_envs: 4                # 并行环境数
+save_interval: 10000       # checkpoint 保存间隔（步数）
+
+# --- 日志与保存 ---
+log_dir: "runs"            # TensorBoard 日志目录
+checkpoint_dir: "checkpoints"  # 模型保存目录
